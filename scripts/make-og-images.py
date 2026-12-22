@@ -96,7 +96,8 @@ def card(title, kicker, out_path):
     for size in (64, 58, 52, 46, 40):
         f_title = ImageFont.truetype(str(SERIF_BOLD), size)
         lines = wrap(d, title, f_title, W - 200)
-        if len(lines) <= 4:
+        # 4 lines at 64px overrun the bottom rule, so check height too.
+        if len(lines) <= 4 and 210 + len(lines)*int(size*1.35) <= H - 110:
             break
     y = 210
     for line in lines[:4]:
